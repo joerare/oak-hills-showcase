@@ -859,7 +859,32 @@
   <title>Oak Hills Reception and Event Center | Layton, Utah Wedding Venue</title>
   <style>
     html { scroll-behavior: smooth; }
-    .mobile-frame { max-width: 420px; margin: 20px auto; border: 10px solid #1C2514; border-radius: 36px; overflow: hidden; box-shadow: 0 25px 60px rgba(0,0,0,0.25); position: relative; }
+    /* Mobile hamburger menu (Mobile Preview frame and viewports under 768px) */
+    .oh-menu-btn { display: none; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 10px; border: 1px solid #E4D9BC; background: #F3EDE2; color: #27331B; cursor: pointer; flex-shrink: 0; transition: background 0.2s; }
+    .oh-menu-btn:hover { background: #E4D9BC; }
+    .oh-menu-icon { position: relative; display: block; width: 22px; height: 16px; }
+    .oh-menu-icon span { position: absolute; left: 0; width: 100%; height: 2px; border-radius: 2px; background: currentColor; transition: transform 0.22s ease, opacity 0.18s ease, top 0.22s ease; }
+    .oh-menu-icon span:nth-child(1) { top: 0; }
+    .oh-menu-icon span:nth-child(2) { top: 7px; }
+    .oh-menu-icon span:nth-child(3) { top: 14px; }
+    .oh-menu-btn[aria-expanded="true"] .oh-menu-icon span:nth-child(1) { top: 7px; transform: rotate(45deg); }
+    .oh-menu-btn[aria-expanded="true"] .oh-menu-icon span:nth-child(2) { opacity: 0; }
+    .oh-menu-btn[aria-expanded="true"] .oh-menu-icon span:nth-child(3) { top: 7px; transform: rotate(-45deg); }
+    .oh-mobile-drawer { display: none; flex-direction: column; gap: 2px; padding: 10px 18px 18px; background: #FAF7F2; border-top: 1px solid #E4D9BC; box-shadow: 0 18px 30px rgba(28,37,20,0.12); }
+    .oh-mobile-drawer[hidden] { display: none !important; }
+    .oh-drawer-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #7C694A; padding: 6px 4px 4px; }
+    .oh-drawer-link { display: block; padding: 13px 4px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px; font-weight: 600; line-height: 1.2; color: #1C2514; border-bottom: 1px solid #E4D9BC; text-decoration: none; }
+    .oh-drawer-link:hover { color: #7C694A; }
+    .oh-drawer-cta { display: block; width: 100%; margin-top: 14px; padding: 14px 18px; border-radius: 12px; background: #7C694A; color: #fff; font-size: 16px; font-weight: 600; text-align: center; }
+    .oh-drawer-cta:hover { background: #5F4F36; }
+    .mobile-frame .oh-menu-btn { display: inline-flex !important; }
+    .mobile-frame .oh-mobile-drawer.is-open { display: flex !important; }
+    .mobile-frame header .oh-header-actions .open-brochure-modal { display: none !important; }
+    @media (max-width: 767px) {
+      .oh-menu-btn { display: inline-flex; }
+      .oh-mobile-drawer.is-open { display: flex; }
+    }
+    .mobile-frame { max-width: 420px; margin: 20px auto; border: 10px solid #1C2514; border-radius: 36px; overflow: clip; box-shadow: 0 25px 60px rgba(0,0,0,0.25); position: relative; }
     .mobile-frame header nav { display: none !important; }
     .mobile-frame header > div { padding: 12px 16px !important; gap: 10px !important; }
     .mobile-frame header .open-brochure-modal { padding: 8px 12px !important; font-size: 13px !important; white-space: nowrap !important; }
@@ -958,10 +983,23 @@
           <a href="#reviews" class="hover:text-[#7C694A] transition">Our Team</a>
           <a href="#faq" class="hover:text-[#7C694A] transition">FAQ</a>
         </nav>
+        <div class="oh-header-actions flex items-center gap-2.5 shrink-0">
         <button type="button" class="open-brochure-modal px-5 py-2.5 rounded-lg bg-[#7C694A] hover:bg-[#5F4F36] text-white text-sm font-semibold transition shadow-sm cursor-pointer js-cta-text">
           Get the Pricing Brochure
         </button>
+        <button type="button" id="ohMenuBtn" class="oh-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="ohMobileDrawer">
+          <span class="oh-menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+        </div>
       </div>
+      <nav id="ohMobileDrawer" class="oh-mobile-drawer" aria-label="Mobile navigation" hidden>
+        <div class="oh-drawer-eyebrow">Menu</div>
+        <a href="#spaces" class="oh-drawer-link">Spaces</a>
+        <a href="#brochure-section" class="oh-drawer-link">Packages</a>
+        <a href="#reviews" class="oh-drawer-link">Reviews</a>
+        <a href="#faq" class="oh-drawer-link">FAQ</a>
+        <button type="button" class="open-brochure-modal oh-drawer-cta cursor-pointer">Get the Brochure</button>
+      </nav>
     </header>
 
     <!-- Full-Bleed Hero -->
@@ -1272,6 +1310,23 @@
       icon.textContent = open ? "+" : "-";
     }));
 
+
+    // Mobile hamburger drawer
+    const ohMenuBtn = document.getElementById("ohMenuBtn");
+    const ohDrawer = document.getElementById("ohMobileDrawer");
+    function ohSetDrawer(open) {
+      if (!ohMenuBtn || !ohDrawer) return;
+      ohDrawer.hidden = !open;
+      ohDrawer.classList.toggle("is-open", open);
+      ohMenuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      ohMenuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    }
+    if (ohMenuBtn && ohDrawer) {
+      ohMenuBtn.addEventListener("click", () => ohSetDrawer(ohDrawer.hidden));
+      ohDrawer.querySelectorAll("a, button").forEach(el => el.addEventListener("click", () => ohSetDrawer(false)));
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") ohSetDrawer(false); });
+    }
+    document.getElementById("vpDesktop").addEventListener("click", () => ohSetDrawer(false));
     const siteWrapper = document.getElementById("siteWrapper");
     const stickyBar = document.getElementById("mobileStickyBar");
     document.getElementById("vpDesktop").addEventListener("click", () => {
@@ -1918,11 +1973,33 @@
         "});});})();" +
         "</scr" + "ipt>";
 
+
+      const LINK_GUARD = "<scr" + "ipt>" +
+        "(function(){" +
+        "if(window.__ohLinkGuard)return;window.__ohLinkGuard=true;" +
+        "function smoothTo(el){try{el.scrollIntoView({behavior:\"smooth\",block:\"start\"});}catch(x){el.scrollIntoView();}}" +
+        "function goHash(h){if(!h||h===\"#\"||h===\"#top\"){try{window.scrollTo({top:0,behavior:\"smooth\"});}catch(x){window.scrollTo(0,0);}return;}" +
+        "var id=h.slice(1);try{id=decodeURIComponent(id);}catch(x){}" +
+        "var el=document.getElementById(id);if(!el){try{el=document.querySelector('[name=\"'+id+'\"]');}catch(x){}}" +
+        "if(el){if(el.id===\"top\"){try{window.scrollTo({top:0,behavior:\"smooth\"});}catch(x){window.scrollTo(0,0);}}else{smoothTo(el);}}}" +
+        "document.addEventListener(\"click\",function(e){" +
+        "var a=e.target&&e.target.closest?e.target.closest(\"a[href]\"):null;if(!a)return;" +
+        "var href=(a.getAttribute(\"href\")||\"\").trim();" +
+        "if(/^(https?:)?\\/\\//i.test(href)){a.setAttribute(\"target\",\"_blank\");a.setAttribute(\"rel\",\"noopener\");return;}" +
+        "if(/^(mailto:|tel:|sms:)/i.test(href))return;" +
+        "e.preventDefault();" +
+        "if(href.charAt(0)===\"#\"){goHash(href);}" +
+        "},false);" +
+        "document.addEventListener(\"submit\",function(e){e.preventDefault();},false);" +
+        "})();" +
+        "</scr" + "ipt>";
+
       for (let i = 0; i < TOTAL_SLIDES; i++) {
         const srcEl = document.getElementById("src-" + i);
         if (!srcEl) continue;
         let html = srcEl.textContent.replace(/<\\\/script>/gi, "</scr" + "ipt>");
         if (i === 0) html = html.replace(/<\/body>/i, COVER_BRIDGE + "</body>");
+        html = /<\/body>/i.test(html) ? html.replace(/<\/body>/i, LINK_GUARD + "</body>") : html + LINK_GUARD;
         frames[i].srcdoc = html;
       }
 
