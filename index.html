@@ -2324,6 +2324,43 @@
       tbody tr:nth-child(even) td { background: transparent; }
       tbody tr:nth-child(even) { background: #FBF9F5; }
     }
+
+    /* PVR + Website two-engine system */
+    .badge { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; line-height: 1.4; }
+    .badge.pvr { background: #7A5F38; color: #fff; }
+    .badge.web { background: #283326; color: #F7F4EE; }
+    .badge.pvr-lt { background: rgba(217,195,156,0.18); color: #E9D6B2; border: 1px solid rgba(217,195,156,0.5); }
+    .badge.web-lt { background: rgba(255,255,255,0.08); color: #F1EBDD; border: 1px solid rgba(255,255,255,0.3); }
+    .headstart { margin-top: 18px; padding: 20px 24px; border-left: 4px solid #D9C39C; background: rgba(217,195,156,0.1); border-radius: 0 14px 14px 0; font-size: 16px; color: #F1EBDD; max-width: 980px; }
+    .headstart strong { color: #fff; }
+    .two-engine { margin-top: 22px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .te { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 22px 22px; }
+    .te.pvr { border-top: 4px solid var(--bronze-deep); }
+    .te.web { border-top: 4px solid var(--olive-2); }
+    .te h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; font-weight: 600; color: var(--olive); margin: 10px 0 8px; line-height: 1.15; }
+    .te ul { margin: 0; padding-left: 18px; font-size: 15px; color: var(--muted); }
+    .te li { margin-bottom: 6px; }
+    .te li strong { color: var(--ink); }
+    .te .not { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 15px; color: var(--muted); }
+    .assets { margin-top: 18px; background: var(--olive); color: #F7F4EE; border-radius: 16px; padding: 22px 24px; }
+    .assets h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; font-weight: 600; color: #fff; }
+    .assets .sub { font-size: 15px; color: #E8E1D2; margin: 4px 0 14px; }
+    .asset-links { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+    .asset-links a { display: flex; flex-direction: column; gap: 6px; padding: 14px; border-radius: 12px; border: 1px solid rgba(217,195,156,0.45); background: rgba(255,255,255,0.05); color: #fff; text-decoration: none; font-size: 15px; font-weight: 600; line-height: 1.35; }
+    .asset-links a:hover { background: rgba(217,195,156,0.18); }
+    .asset-links a .yt { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 500; color: #D9C39C; letter-spacing: 0.06em; }
+    .pvr-pair { margin-top: 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .pp { border-radius: 14px; padding: 18px 20px; font-size: 15px; line-height: 1.5; }
+    .pp.pvr { background: #F6EFE1; border: 1px solid #E2D2B3; color: #3E3424; }
+    .pp.web { background: #EEF1E8; border: 1px solid #D3DCC6; color: #2A3324; }
+    .pp p { margin-top: 8px; }
+    .pp strong { color: var(--olive); }
+    .month .lane { margin-top: 12px; }
+    .month .lane .badge { margin-bottom: 6px; }
+    .ritem .badge { margin-bottom: 8px; }
+    .ritem .who { display: flex; flex-wrap: wrap; gap: 6px; }
+    @media (max-width: 1024px) { .asset-links { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 767px) { .two-engine, .pvr-pair { grid-template-columns: minmax(0, 1fr); } .asset-links { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   </style>
   <title>Oak Hills: 08 SEO / AEO / GEO</title>
 </head>
@@ -2334,6 +2371,7 @@
       <h1>Get Found, Get Answered,<br />Get Recommended.</h1>
       <p class="lead">Oak Hills already has the proof. Search engines and AI need to be able to read it, trust it, and repeat it. A redesign gets couples to the Pricing Brochure once they arrive. A consistent visibility system is what keeps bringing them there, month after month, from Google, Maps, and AI answers.</p>
       <div class="gap"><strong>The gap today:</strong> the homepage has 11 words of body copy, the Gallery has 1, there are no dedicated pages for the Ballroom, The Barn, or the Ceremony Garden, and none of the 34 site URLs carries EventVenue, FAQPage, or Offer markup. Meanwhile, directories rank above oakhillsutah.com and AI answers quote their prices.</div>
+      <div class="headstart"><strong>The head start:</strong> off-site, Oak Hills is already an active Peak Video Reviews (PVR) Founding Client on <strong>Premium Launch</strong>. 5 Oak Hills videos are live right now on <strong>@peakvideoreviews</strong>, and Premium Launch adds 30 fresh custom videos plus 30 YouTube Shorts / Google Business Profile clips in the first 90 days. Their own website, oakhillsutah.com, isn't capturing or reinforcing that momentum yet. This plan connects the two, so Oak Hills can book a higher percentage of the couples who are already interested.</div>
       <div class="hero-pills">
         <div class="hero-pill"><div class="k">SEO</div><div class="t">Get Found</div><div class="d">Capture couples actively searching for a Layton or Davis County venue.</div></div>
         <div class="hero-pill"><div class="k">AEO</div><div class="t">Get Answered</div><div class="d">Win direct answers and featured snippets with crawlable facts.</div></div>
@@ -2400,6 +2438,45 @@
         </div>
       </div>
       <div class="proof"><strong>The core problem in one line:</strong> Oak Hills has the proof (4.8 stars, 263 Google reviews, 800+ weddings, full in-house service) but publishes it where search engines and AI answer engines cannot reliably read, connect, or trust it.</div>
+
+      <div class="two-engine">
+        <div class="te pvr">
+          <span class="badge pvr">Engine 1 &middot; PVR &middot; Off-Site</span>
+          <h3>Third-Party Video Authority, Already Underway</h3>
+          <ul>
+            <li><strong>Premium Launch</strong> (started December 8, 2026): <strong>30 fresh custom videos</strong> (tours, real public reviews, FAQs, team spotlights) plus <strong>30 YouTube Shorts / Google Business Profile clips</strong> in the first 90 days. Zero filming required; built from public reviews and venue photos.</li>
+            <li>Published on PVR's aged-authority YouTube channel, <strong>@peakvideoreviews</strong> (dedicated Oak Hills playlist), with done-for-you titles, descriptions, keywords, and custom thumbnails, and uploaded to Oak Hills' Google Business Profile as video clips.</li>
+            <li>Spoken transcripts of verbatim reviews, tours, and FAQs that AI engines (ChatGPT, Google AI Overviews, Claude) pull from.</li>
+            <li>Day 1 baseline vs. Day 90 before-and-after reporting, plus ongoing AI-answer visibility checks across Google, YouTube, ChatGPT, Google AI, and Claude in the client dashboard.</li>
+            <li>From Day 90 (around March 9, 2027): <strong>2 new custom videos per month + 4 YouTube Shorts / Google Business Profile clips per month</strong>.</li>
+          </ul>
+          <p class="not"><strong>PVR does not</strong> post to Instagram, TikTok, or Facebook, write blog posts, embed videos on oakhillsutah.com, or add VideoObject or Review schema to the site. PVR delivers the video files to Google Drive.</p>
+        </div>
+        <div class="te web">
+          <span class="badge web">Engine 2 &middot; Website + WBS &middot; On-Site</span>
+          <h3>On-Site SEO / AEO / GEO Completes the Loop</h3>
+          <ul>
+            <li>Takes those exact PVR video files from Google Drive and <strong>embeds them</strong> on the new Ballroom, Barn, Ceremony Garden, and FAQ pages.</li>
+            <li>Marks them up with <strong>VideoObject</strong>, alongside <strong>EventVenue</strong> and <strong>FAQPage</strong> schema.</li>
+            <li>Connects the @peakvideoreviews playlist into the venue's <strong>sameAs</strong> entity graph.</li>
+            <li>Fixes third-party directory listings that carry wrong prices, capacity, or service facts.</li>
+            <li>Pairs PVR's monthly video cadence with on-site <strong>Real Wedding Spotlights</strong> and local guides.</li>
+          </ul>
+          <p class="not">Every path still ends at the existing Pricing Brochure request. Oak Hills' sales process stays unchanged.</p>
+        </div>
+      </div>
+
+      <div class="assets">
+        <h3>Already Live: 5 Oak Hills Videos on @peakvideoreviews</h3>
+        <p class="sub">Real, live proof already working for Oak Hills. These 5 public videos are separate from the 30 fresh videos in Premium Launch.</p>
+        <div class="asset-links">
+          <a href="https://youtu.be/oLhgQNYTtLk" target="_blank" rel="noopener"><span class="yt">YOUTUBE &middot; WATCH &nearr;</span>Reviews</a>
+          <a href="https://youtu.be/DZzb0W30M6E" target="_blank" rel="noopener"><span class="yt">YOUTUBE &middot; WATCH &nearr;</span>Venue Tour</a>
+          <a href="https://youtu.be/xorBaaeWJOc" target="_blank" rel="noopener"><span class="yt">YOUTUBE &middot; WATCH &nearr;</span>10 Things to Know FAQ</a>
+          <a href="https://youtu.be/qvIAp7s9cRk" target="_blank" rel="noopener"><span class="yt">YOUTUBE &middot; WATCH &nearr;</span>Wedding Venues near Salt Lake City</a>
+          <a href="https://youtu.be/bGPC6daCBBQ" target="_blank" rel="noopener"><span class="yt">YOUTUBE &middot; WATCH &nearr;</span>Utah Wedding Venues</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2443,7 +2520,7 @@
       <div class="sec-head">
         <p class="eyebrow sec-num">Section 03 &middot; The 3-Pillar Visibility Architecture</p>
         <h2>One System, Three Jobs</h2>
-        <p>Search engines, answer engines, and AI assistants each read Oak Hills differently. Each pillar fixes one of those, and all three point couples to the same Pricing Brochure request.</p>
+        <p>Search engines, answer engines, and AI assistants each read Oak Hills differently. Each pillar fixes one of those, and all three point couples to the same Pricing Brochure request. In each pillar, PVR builds off-site video authority while the Website + WBS layer reinforces it on oakhillsutah.com.</p>
       </div>
       <div class="tabs" role="tablist" aria-label="Visibility pillars">
         <button type="button" class="tab" role="tab" id="tab-seo" aria-controls="panel-seo" aria-selected="true">SEO &middot; Get Found</button>
@@ -2484,6 +2561,10 @@
               <li>Decide the role of the second brochure domain, oakhillsweddings.com.</li>
             </ul>
           </div>
+        </div>
+        <div class="pvr-pair">
+          <div class="pp pvr"><span class="badge pvr">PVR &middot; Off-Site Video</span><p>Publishing on PVR's aged-authority YouTube channel puts Oak Hills into YouTube local search and Google video results without the multi-year cold start of a brand-new venue channel. Premium Launch delivers 30 fresh custom videos plus 30 YouTube Shorts / GBP clips in the first 90 days, with done-for-you titles, descriptions, keywords, and custom thumbnails.</p></div>
+          <div class="pp web"><span class="badge web">Website + WBS &middot; On-Site</span><p>Pair the technical and page rebuild with those videos: embed the PVR video files from Google Drive on the Ballroom, Barn, Ceremony Garden, and FAQ pages with <strong>VideoObject</strong> schema, so the space pages couples land on carry the same video proof.</p></div>
         </div>
       </div>
 
@@ -2540,6 +2621,10 @@
             <li>What is in the Pricing Brochure, and how do we get it?</li>
           </ol>
         </details>
+        <div class="pvr-pair">
+          <div class="pp pvr"><span class="badge pvr">PVR &middot; Off-Site Video</span><p>PVR's spoken-transcript FAQ, tour, and verbatim-review videos on @peakvideoreviews, such as the live "10 Things to Know" FAQ, Venue Tour, and Reviews videos, give ChatGPT, Google AI Overviews, and Claude accurate Oak Hills answers they can cite directly.</p></div>
+          <div class="pp web"><span class="badge web">Website + WBS &middot; On-Site</span><p>Pair the on-site 15 to 20 question HTML answer hub and FAQPage markup with those videos: embed the matching PVR FAQ and tour videos from Google Drive on the FAQ page, so the written answer and the spoken answer say the same thing.</p></div>
+        </div>
       </div>
 
       <div class="panel" role="tabpanel" id="panel-geo" aria-labelledby="tab-geo" hidden>
@@ -2573,6 +2658,10 @@
             </ul>
           </div>
         </div>
+        <div class="pvr-pair">
+          <div class="pp pvr"><span class="badge pvr">PVR &middot; Off-Site Video</span><p>Compounding third-party brand corroboration across YouTube and Google Business Profile: 30 videos + 30 Shorts / GBP clips in the first 90 days, then 2 long-form videos + 4 Shorts / GBP clips per month, with AI-answer visibility checks across Google, YouTube, ChatGPT, Google AI, and Claude.</p></div>
+          <div class="pp web"><span class="badge web">Website + WBS &middot; On-Site</span><p>Pair the <strong>EventVenue</strong> + <strong>sameAs</strong> entity graph and directory fixes with that video footprint: add the @peakvideoreviews playlist to sameAs, and correct the directory facts so every source AI compares agrees.</p></div>
+        </div>
       </div>
     </div>
   </section>
@@ -2589,49 +2678,71 @@
         <div class="month">
           <span class="m">Month 1</span>
           <h3>Foundation &amp; Entity Fix</h3>
+          <div class="lane"><span class="badge pvr">PVR Activity</span>
+          <ul>
+            <li>Premium Launch underway since December 8, 2026: fresh custom videos and YouTube Shorts / GBP clips publishing to @peakvideoreviews and the Google Business Profile.</li>
+            <li>Day 1 baseline recorded for the Day 90 before-and-after report.</li>
+          </ul></div>
+          <div class="lane"><span class="badge web">Website / WBS Activity</span>
           <ul>
             <li>Technical fixes: titles, H1s, meta descriptions, URL cleanup, alt text, mobile speed.</li>
-            <li>Deploy the full EventVenue entity graph with sameAs.</li>
+            <li>Deploy the full EventVenue entity graph with sameAs, including the @peakvideoreviews playlist.</li>
             <li>Add FAQPage markup to the existing FAQ.</li>
             <li>Set up Google Search Console, Bing Webmaster Tools, and a Layton-located rank tracker for the Google and local pack baseline.</li>
             <li>Audit and correct directory listings; align Google Business Profile.</li>
             <li>Baseline AI check in Google AI Overviews, ChatGPT, and Perplexity.</li>
-          </ul>
+          </ul></div>
         </div>
         <div class="month">
           <span class="m">Month 2</span>
           <h3>Space &amp; Local Pages and Answer Hub</h3>
+          <div class="lane"><span class="badge pvr">PVR Activity</span>
+          <ul>
+            <li>Premium Launch continues: more custom videos (tours, real public reviews, FAQs, team spotlights) and Shorts / GBP clips.</li>
+            <li>Video files delivered to Google Drive, ready to embed on the new pages.</li>
+          </ul></div>
+          <div class="lane"><span class="badge web">Website / WBS Activity</span>
           <ul>
             <li>Publish Ballroom, Barn, and Ceremony Garden pages with real photos and galleries.</li>
+            <li>Embed the matching PVR videos from Google Drive on the space pages and FAQ page with VideoObject schema.</li>
             <li>Publish the HTML Pricing and Packages Overview with capacity and inclusions tables.</li>
             <li>Publish the 15 to 20 question answer hub with FAQPage markup.</li>
             <li>Publish Layton and Davis County pages.</li>
             <li>Link everything to the Pricing Brochure form.</li>
-          </ul>
+          </ul></div>
         </div>
         <div class="month">
           <span class="m">Month 3</span>
           <h3>Directory Cleanup, Reviews &amp; AI Tracking</h3>
+          <div class="lane"><span class="badge pvr">PVR Activity</span>
+          <ul>
+            <li>Premium Launch completes its first 90 days: 30 fresh custom videos + 30 YouTube Shorts / GBP clips.</li>
+            <li>Day 1 baseline vs. Day 90 before-and-after report, with AI-answer visibility checks across Google, YouTube, ChatGPT, Google AI, and Claude.</li>
+            <li>At Day 90 (around March 9, 2027), the ongoing cadence begins.</li>
+          </ul></div>
+          <div class="lane"><span class="badge web">Website / WBS Activity</span>
           <ul>
             <li>Publish nearby-city content for Kaysville, Farmington, Ogden, and Bountiful.</li>
             <li>Launch the review-velocity system.</li>
             <li>Publish real wedding spotlights tagged by space and season.</li>
             <li>Earn local mentions from vendor partners, such as photographers whose venue roundups already rank.</li>
-            <li>Re-run the rank and AI-citation check against the Month 1 baseline.</li>
-          </ul>
+            <li>Re-run the rank and AI-citation check against the Month 1 baseline, alongside PVR's Day 90 report.</li>
+          </ul></div>
         </div>
       </div>
 
       <div class="rhythm">
         <h3>Ongoing Monthly Consistency Cadence</h3>
-        <p class="sub">The repeatable system that compounds every month after the 90-day build.</p>
+        <p class="sub">The repeatable two-engine system that compounds every month after the 90-day build: PVR keeps publishing off-site video, and the website keeps embedding and reinforcing it on-site.</p>
         <div class="rgrid">
-          <div class="ritem"><div class="c">Weekly</div><p>Google Business Profile update plus real wedding photo drops, tagged by space.</p></div>
-          <div class="ritem"><div class="c">Twice per month</div><p>2 Real Wedding Spotlights, tagged by space (Ballroom, Barn, Ceremony Garden) and season.</p></div>
-          <div class="ritem"><div class="c">Monthly</div><p>1 local or seasonal answer guide, for example winter weddings, fall mountain colors, or Layton Temple weddings.</p></div>
-          <div class="ritem"><div class="c">After every wedding</div><p>Systematic review request with space and location prompts; reply to new reviews.</p></div>
-          <div class="ritem"><div class="c">Monthly</div><p>Rank check for target queries plus AI-citation check across Google AI Overviews, ChatGPT, and Perplexity; fix any newly conflicting directory facts.</p></div>
-          <div class="ritem"><div class="c">Quarterly</div><p>Refresh the pricing overview, FAQ answers, and directory listings whenever packages change.</p></div>
+          <div class="ritem"><div class="who"><span class="badge pvr-lt">PVR &middot; Monthly from Day 90</span></div><p>2 new custom long-form videos + 4 YouTube Shorts / Google Business Profile clips every month, starting Day 90 (around March 9, 2027).</p></div>
+          <div class="ritem"><div class="who"><span class="badge web-lt">Website / WBS &middot; Monthly</span></div><p>Embed each month's new PVR videos from Google Drive on the matching space and FAQ pages with VideoObject schema.</p></div>
+          <div class="ritem"><div class="who"><span class="badge web-lt">Website / WBS &middot; Weekly</span></div><p>Google Business Profile update plus real wedding photo drops, tagged by space, alongside PVR's GBP video clips.</p></div>
+          <div class="ritem"><div class="who"><span class="badge web-lt">Website / WBS &middot; Twice per month</span></div><p>2 Real Wedding Spotlights, tagged by space (Ballroom, Barn, Ceremony Garden) and season.</p></div>
+          <div class="ritem"><div class="who"><span class="badge web-lt">Website / WBS &middot; Monthly</span></div><p>1 local or seasonal answer guide, for example winter weddings, fall mountain colors, or Layton Temple weddings.</p></div>
+          <div class="ritem"><div class="who"><span class="badge web-lt">Website / WBS &middot; After every wedding</span></div><p>Systematic review request with space and location prompts; reply to new reviews.</p></div>
+          <div class="ritem"><div class="who"><span class="badge pvr-lt">PVR</span><span class="badge web-lt">Website / WBS</span><span class="c" style="align-self:center;">Monthly</span></div><p>Rank check for target queries plus AI-citation check across Google AI Overviews, ChatGPT, and Perplexity, alongside PVR's AI-answer visibility checks in the client dashboard; fix any newly conflicting directory facts.</p></div>
+          <div class="ritem"><div class="who"><span class="badge web-lt">Website / WBS &middot; Quarterly</span></div><p>Refresh the pricing overview, FAQ answers, and directory listings whenever packages change.</p></div>
         </div>
       </div>
     </div>
@@ -2658,6 +2769,10 @@
           <li>Directory accuracy: listings with correct price, capacity, and catering policy.</li>
           <li>New Google reviews per month, and share mentioning a space or Layton / Davis County.</li>
         </ul></div>
+        <div class="ll"><h4>PVR reporting (already included)</h4><ul>
+          <li>Day 1 baseline vs. Day 90 before-and-after report.</li>
+          <li>Ongoing AI-answer visibility checks across Google, YouTube, ChatGPT, Google AI, and Claude in the PVR client dashboard.</li>
+        </ul></div>
         <div class="ll"><h4>Lagging indicators (monthly and quarterly)</h4><ul>
           <li>Non-branded organic clicks to space, local, pricing, and answer pages.</li>
           <li>Brochure-to-booking outcomes as Oak Hills already tracks them internally.</li>
@@ -2668,8 +2783,8 @@
 
   <footer class="closing">
     <div class="wrap">
-      <p>One consistent system, every month, so every couple who searches, asks, or asks AI finds the same Oak Hills story and requests the Pricing Brochure.</p>
-      <div class="src">Source: Oak Hills SEO / AEO / GEO audit, verified December 17, 2026.</div>
+      <p>Two engines, one consistent system, every month, so every couple who searches, asks, or asks AI finds the same Oak Hills story and requests the Pricing Brochure. The goal: book a higher percentage of the couples who are already interested, with compounding assets that work for years.</p>
+      <div class="src">Source: Oak Hills SEO / AEO / GEO audit, verified December 17, 2026, with Oak Hills' verified Peak Video Reviews Premium Launch details.</div>
     </div>
   </footer>
 
